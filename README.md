@@ -7,7 +7,7 @@ Wszystkie malowania w jednym miejscu – zawsze aktualne, zawsze na czasie!
 
 ## ⬇️ Jak mieć szybko pod linkiem/aplikcję
 
-Wejść na stronę/aplikcję: **https://szymon-tech358.github.io/Tech-lakiernia/**  lub **Tech-lakiernia-windows**
+Wejść na stronę/aplikcję: **https://szymon-tech358.github.io/lakiernia_zero/**  lub **Tech-lakiernia-windows**
 > Nie ma instalacji – program działa od razu. Możesz go mieć zawsze pod ręką na przeglądarce.
 
 ---

@@ -52,7 +52,7 @@
   .icon-btn:hover{border-color:var(--accent);transform:scale(1.08) rotate(15deg)}
 
   /* ===== HERO ===== */
-  .hero{max-width:1800px;margin:18px auto 0;padding:0 22px;animation:fadeUp .55s ease}
+  .hero{max-width:1800px;margin:18px auto 16px;padding:0 22px;animation:fadeUp .55s ease}
   .hero-inner{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--border);
     background:linear-gradient(120deg,rgba(88,101,242,.16),rgba(139,92,246,.10) 45%,rgba(88,101,242,.05));
     padding:30px 32px;display:flex;flex-wrap:wrap;gap:26px;align-items:center;
@@ -65,7 +65,7 @@
   .hero-actions{display:flex;flex-direction:column;gap:12px;align-items:stretch}
   .stats{display:flex;gap:10px;flex-wrap:wrap}
   .stat{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:14px;
-    padding:10px 16px;text-align:center;min-width:96px}
+    padding:12px 16px;min-width:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
   .stat b{font-size:1.15rem;display:block;background:linear-gradient(120deg,var(--accent),var(--accent2));
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   .stat small{color:var(--muted);font-size:.68rem;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
@@ -93,6 +93,8 @@
   select{background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:12px;
     padding:8px 12px;font-size:.84rem;cursor:pointer;transition:var(--tr)}
   select:focus{border-color:var(--accent);outline:none}
+  body[data-theme="dark"] .tab{background:rgba(255,255,255,.05)}
+  body[data-theme="dark"] select{background:rgba(255,255,255,.05)}
   .count{margin-left:auto;color:var(--muted);font-size:.83rem;font-weight:500}
 
   /* ===== SIATKA / LISTA ===== */
@@ -126,8 +128,9 @@
   .price-ico{position:absolute;top:9px;right:9px;z-index:3;width:34px;height:34px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;font-size:1.05rem;backdrop-filter:blur(6px);
     border:2px solid rgba(255,255,255,.45);box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:help}
-  .price-ico.free{background:rgba(59,165,93,.93)} .price-ico.paid{background:rgba(227,184,0,.94)}
-  .price-ico.vip{background:rgba(155,89,182,.93)}
+  .price-ico.free{background:rgba(59,165,93,.95);box-shadow:0 0 14px rgba(59,165,93,.6),0 3px 12px rgba(0,0,0,.45);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .price-ico.paid{background:rgba(227,184,0,.95);box-shadow:0 0 14px rgba(227,184,0,.55),0 3px 12px rgba(0,0,0,.45);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .price-ico.vip{background:rgba(155,89,182,.95);box-shadow:0 0 14px rgba(155,89,182,.65),0 3px 12px rgba(0,0,0,.45);text-shadow:0 1px 3px rgba(0,0,0,.5)}
   /* podpowiedź przy hoverze */
   .hover-hint{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:8px 12px;font-size:.72rem;
     font-weight:600;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent);
@@ -314,7 +317,7 @@
         <div class="stat"><b id="statUpdate">–</b><small data-i18n="statUpdate">Aktualizacja</small></div>
       </div>
       <button class="random-btn" onclick="randomLivery()">🎲 <span data-i18n="randomBtn">Losuj malowanie</span></button>
-      <a class="ghost-btn" id="heroDiscord" href="#" target="_blank">💬 Discord</a>
+      <a class="ghost-btn" id="heroDiscord" href="#" target="_blank" rel="noopener noreferrer">💬 Discord</a>
     </div>
   </div>
 </section>
@@ -325,6 +328,7 @@
   <button class="tab pf" data-cat="PF" data-i18n="tabPF">Półfikcyjne</button>
   <button class="tab f" data-cat="F" data-i18n="tabF">Fikcyjne</button>
   <select id="region"><option value="" data-i18n="allRegions">🗺️ Całe Podkarpacie</option></select>
+  <select id="brand"><option value="">🚌 Wszystkie marki</option></select>
   <span class="count" id="count"></span>
 </div>
 
@@ -338,8 +342,8 @@
       <div>Tech lakiernia<small data-i18n="footerNote">Autorskie malowania do OMSI 2 • Podkarpacie • Zakaz reuploadu i edycji tekstur</small></div>
     </div>
     <div class="footer-links">
-      <a class="f-link" href="#" id="footerDiscord" target="_blank">💬 Discord</a>
-      <a class="f-link" href="#" id="footerBug" target="_blank">🐛 <span data-i18n="footerBug">Zgłoś błąd</span></a>
+      <a class="f-link" href="#" id="footerDiscord" target="_blank" rel="noopener noreferrer">💬 Discord</a>
+      <a class="f-link" href="#" id="footerBug" target="_blank" rel="noopener noreferrer">🐛 <span data-i18n="footerBug">Zgłoś błąd</span></a>
     </div>
   </div>
 </footer>
@@ -650,7 +654,17 @@ let MALOWANIA = [];
 const REGIONS = ["Rzeszów","Przemyśl","Stalowa Wola","Mielec","Tarnobrzeg","Krosno","Sanok",
   "Jasło","Łańcut","Leżajsk","Nisko","Dębica","Ropczyce","Kolbuszowa","Brzozów",
   "Przeworsk","Jarosław","Ustrzyki Dolne","Boguchwała","Radymno"];
-let activeCat = "all", activeRegion = "", query = "";
+let activeCat = "all", activeRegion = "", activeBrand = "", query = "";
+const BRANDS = ["SOR","Jelcz","Setra","MAN","Autosan","Solaris","Volvo","Scania","Mercedes","Ikarus","Neoplan","VDL","Bova","Kapena","Solbus"];
+function buildBrandSelect(){
+  const sel = document.getElementById('brand');
+  if(!sel) return;
+  const cur = sel.value;
+  const found = [...new Set(MALOWANIA.flatMap(m=>m.tags).filter(x=>BRANDS.includes(x)))].sort();
+  sel.innerHTML = '<option value="">🚌 ' + (LANG==='pl'?'Wszystkie marki':'All brands') + '</option>';
+  found.forEach(b=>{ const o=document.createElement('option'); o.value=b; o.textContent='🚌 '+b; sel.appendChild(o); });
+  sel.value = cur;
+}
 let lb = {items:[], idx:0, data:null};
 
 async function tryFetch(url){
@@ -666,6 +680,7 @@ async function loadData(){
   }
   updateStats();
   buildRegionSelect();
+  buildBrandSelect();
   render();
 }
 
@@ -699,11 +714,11 @@ function priceIcon(m){
 }
 function actionButtons(m){
   let html = '';
-  if(m.tags.includes("DA")) html += `<a class="btn model" href="${m.modelUrl}" target="_blank">${t('dlModel')}</a>`;
-  else if(m.tags.includes("PA")) html += `<a class="btn model buy" href="${m.modelUrl}" target="_blank">${t('buyModel')}</a>`;
-  if(m.tags.includes("DM")) html += `<a class="btn livery" href="${m.liveryUrl}" target="_blank">${t('dlLivery')}</a>`;
-  else if(m.tags.includes("PM")) html += `<a class="btn livery buy" href="${m.liveryUrl}" target="_blank">${t('buyLivery')}</a>`;
-  html += `<a class="btn discord" href="${DISCORD_URL}" target="_blank">${t('dcBtn')}</a>`;
+  if(m.tags.includes("DA")) html += `<a class="btn model" href="${m.modelUrl}" target="_blank" rel="noopener noreferrer">${t('dlModel')}</a>`;
+  else if(m.tags.includes("PA")) html += `<a class="btn model buy" href="${m.modelUrl}" target="_blank" rel="noopener noreferrer">${t('buyModel')}</a>`;
+  if(m.tags.includes("DM")) html += `<a class="btn livery" href="${m.liveryUrl}" target="_blank" rel="noopener noreferrer">${t('dlLivery')}</a>`;
+  else if(m.tags.includes("PM")) html += `<a class="btn livery buy" href="${m.liveryUrl}" target="_blank" rel="noopener noreferrer">${t('buyLivery')}</a>`;
+  html += `<a class="btn discord" href="${DISCORD_URL}" target="_blank" rel="noopener noreferrer">${t('dcBtn')}</a>`;
   return html;
 }
 
@@ -713,7 +728,7 @@ function soonCard(){
       <span class="big">${t('soonBig')}</span>
       <b>${t('soonTitle')}</b>
       <small>${t('soonSub')}</small>
-      <a href="${DISCORD_URL}" target="_blank">${t('soonBtn')}</a>
+      <a href="${DISCORD_URL}" target="_blank" rel="noopener noreferrer">${t('soonBtn')}</a>
     </div>
   </div>`;
 }
@@ -725,6 +740,7 @@ function render(){
   const list = MALOWANIA.filter(m=>{
     if(activeCat!=="all" && m.cat!==activeCat) return false;
     if(activeRegion && m.region!==activeRegion) return false;
+    if(activeBrand && !m.tags.includes(activeBrand)) return false;
     if(q){
       const hay = (m.title+" "+m.model+" "+m.region+" "+m.tags.join(" ")).toLowerCase();
       if(!hay.includes(q)) return false;
@@ -853,6 +869,7 @@ document.getElementById('heroDiscord').href = DISCORD_URL;
 document.getElementById('footerBug').href = 'https://github.com/szymon-tech358/lakiernia_zero/issues/new';
 document.getElementById('search').addEventListener('input', e=>{ query = e.target.value; render(); });
 document.getElementById('region').addEventListener('change', e=>{ activeRegion = e.target.value; render(); });
+document.getElementById('brand').addEventListener('change', e=>{ activeBrand = e.target.value; render(); });
 document.querySelectorAll('.tab').forEach(tbtn=>tbtn.addEventListener('click', ()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
   tbtn.classList.add('active'); activeCat = tbtn.dataset.cat; render();

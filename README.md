@@ -80,6 +80,7 @@ O: Zdjęcia robione są w OpenOMSI – dzięki temu są ostre i ładne 📸
 ## 📅 Changelog
 
 **2026-10-19** – Pierwsze publiczne wydanie przeglądrki! 🎉
+
 **2026-10-20** – Pierwsze publiczne wydanie aplikacji! 🎉
 
 **2026-12-20** – Odświeżony interfejs: sekcja hero z licznikiem malowań i przyciskiem „Losuj malowanie”, karta „Więcej wkrótce…”, stopka z linkami (Discord, zgłoszenie błędu na GitHubie) oraz nowe logo.

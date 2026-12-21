@@ -8,12 +8,14 @@
 <style>
   :root{ --accent:#5865f2; --accent2:#8b5cf6; --tr:.3s cubic-bezier(.22,1,.36,1); }
   body[data-theme="dark"]{
+    color-scheme:dark;
     --bg:#0b0c10; --bg2:#12141a; --bg3:#1a1d26; --card:#161922;
     --text:#f2f4f8; --muted:#aab2c0; --border:#2e3448;
     --glass:rgba(16,18,26,.72); --shadow:0 12px 40px rgba(0,0,0,.55);
     --glow:rgba(99,102,241,.35); --input:#0e1016;
   }
   body[data-theme="light"]{
+    color-scheme:light;
     --bg:#f2f4f9; --bg2:#e8ebf3; --bg3:#ffffff; --card:#ffffff;
     --text:#131722; --muted:#5c6575; --border:#dde2ee;
     --glass:rgba(255,255,255,.82); --shadow:0 12px 40px rgba(60,70,120,.14);
@@ -655,7 +657,7 @@ const REGIONS = ["Rzeszów","Przemyśl","Stalowa Wola","Mielec","Tarnobrzeg","Kr
   "Jasło","Łańcut","Leżajsk","Nisko","Dębica","Ropczyce","Kolbuszowa","Brzozów",
   "Przeworsk","Jarosław","Ustrzyki Dolne","Boguchwała","Radymno"];
 let activeCat = "all", activeRegion = "", activeBrand = "", query = "";
-const BRANDS = ["SOR","Jelcz","Setra","MAN","Autosan","Solaris","Volvo","Scania","Mercedes","Ikarus","Neoplan","VDL","Bova","Kapena","Solbus"];
+const BRANDS = ["SOR","Jelcz","Setra","MAN","Autosan","Solaris","Volvo","Scania","Mercedes","Mercedes-Benz","Ikarus","Karosa","Irisbus","Iveco","Renault","Neoplan","VDL","Bova","Van Hool","Kapena","Solbus","Temsa","Isuzu","Otokar","BMC","Daewoo","MAZ","LiAZ","Plaxton","Optare","Wright","Dennis","Alexander","Caetano","MCV","King Long","UNVI","Berkhof","Jonckheere","Solaris Urbino"];
 function buildBrandSelect(){
   const sel = document.getElementById('brand');
   if(!sel) return;
